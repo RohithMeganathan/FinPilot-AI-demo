@@ -49,7 +49,6 @@ services:
   - type: web
     name: finpilot-demo-ui
     runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
