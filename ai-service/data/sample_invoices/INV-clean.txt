@@ -1,0 +1,14 @@
+INVOICE
+Vendor: Orion Software Licensing
+GSTIN: 07AAACO2345F1Z6
+Invoice No: ORN-2026-7781
+Invoice Date: 2026-12-01
+Due Date: 2026-12-31
+
+Description | Qty | Rate | Amount
+Developer licence (annual) | 10 | 4500.00 | 45000.00
+Priority support | 1 | 5000.00 | 5000.00
+
+Subtotal: 50000.00
+GST (18%): 9000.00
+Total: 59000.00

@@ -1,0 +1,15 @@
+TAX INVOICE
+Supplier: Kaveri Cloud Services
+GSTIN: 33AABCK5678B1Z2
+Invoice Number: KCS/2026/0456
+Invoice Date: 03/12/2026
+Due Date: 02/01/2027
+
+Description | Qty | Rate | Amount
+Managed hosting (December) | 1 | 80000.00 | 80000.00
+Backup storage | 4 | 5000.00 | 20000.00
+
+Subtotal: Rs. 1,00,000.00
+CGST 9%: 8,000.00
+SGST 9%: 8,000.00
+Total: Rs. 1,16,000.00

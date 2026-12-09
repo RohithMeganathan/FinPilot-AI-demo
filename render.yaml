@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: finpilot-demo-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./ai-service/Dockerfile
+    dockerContext: ./ai-service
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_PROVIDER
+        value: fake
+      - key: ROUTE_WITH_LLM
+        value: "false"
+      - key: DB_PATH
+        value: /tmp/finpilot-demo.db
+      - key: SERVICE_API_KEY
+        generateValue: true
+
+  - type: web
+    name: finpilot-demo-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./gateway-dotnet/Dockerfile
+    dockerContext: ./gateway-dotnet
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Development
+      - key: Jwt__Key
+        generateValue: true
+      - key: AiService__ApiKey
+        fromService:
+          type: web
+          name: finpilot-demo-api
+          envVarKey: SERVICE_API_KEY
+      - key: AiService__BaseUrl
+        fromService:
+          type: web
+          name: finpilot-demo-api
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: Cors__Origins
+        fromService:
+          type: web
+          name: finpilot-demo-ui
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: finpilot-demo-ui
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_GATEWAY_URL
+        fromService:
+          type: web
+          name: finpilot-demo-gateway
+          envVarKey: RENDER_EXTERNAL_URL

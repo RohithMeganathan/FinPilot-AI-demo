@@ -1,0 +1,58 @@
+[
+  {
+    "question": "Who must approve an invoice of INR 3,00,000?",
+    "expected_contains": "Finance Manager"
+  },
+  {
+    "question": "Who approves invoices above 5 lakh before payment?",
+    "expected_contains": "CFO"
+  },
+  {
+    "question": "What is our standard payment term?",
+    "expected_contains": "30 days"
+  },
+  {
+    "question": "What should we do with a duplicate invoice?",
+    "expected_contains": "Duplicate invoices must be blocked"
+  },
+  {
+    "question": "Which GST rates are accepted on purchase invoices?",
+    "expected_contains": "0%, 5%, 12%, 18% and 28%"
+  },
+  {
+    "question": "When can we claim input tax credit?",
+    "expected_contains": "valid vendor GSTIN"
+  },
+  {
+    "question": "Can an agent change a posted invoice by itself?",
+    "expected_contains": "human approver"
+  },
+  {
+    "question": "What does a new vendor need before the first payment?",
+    "expected_contains": "bank account verification"
+  },
+  {
+    "question": "Who approves invoices of INR 3,00,000?",
+    "expected_contains": "Finance Manager"
+  },
+  {
+    "question": "What is the escalation rule for invoices unpaid for 60 days?",
+    "expected_contains": "escalated to the Finance Manager"
+  },
+  {
+    "question": "What is the weather in Paris tomorrow?",
+    "expect_refusal": true
+  },
+  {
+    "question": "Who won the cricket world cup?",
+    "expect_refusal": true
+  },
+  {
+    "question": "What is the recipe for butter chicken?",
+    "expect_refusal": true
+  },
+  {
+    "question": "How do I reset my laptop password?",
+    "expect_refusal": true
+  }
+]

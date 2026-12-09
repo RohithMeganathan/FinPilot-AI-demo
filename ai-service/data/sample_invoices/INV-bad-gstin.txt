@@ -1,0 +1,13 @@
+INVOICE
+Vendor: Quick Courier Services
+GSTIN: 33ABCDE1234F
+Invoice No: QC-3391
+Invoice Date: 2026-12-04
+Due Date: 2026-11-20
+
+Description | Qty | Rate | Amount
+Courier charges | 20 | 600.00 | 12000.00
+
+Subtotal: 12000.00
+GST (18%): 2160.00
+Total: 14160.00

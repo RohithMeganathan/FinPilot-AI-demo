@@ -1,0 +1,32 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+
+  ai-service:
+    build: ./ai-service
+    environment:
+      LLM_PROVIDER: ollama
+      OLLAMA_URL: http://ollama:11434
+      CHAT_MODEL: llama3.2:3b
+      EMBED_MODEL: nomic-embed-text
+      CORS_ORIGINS: http://localhost:5173
+      SERVICE_API_KEY: dev-service-key-change-me-0123456789   # only the gateway knows this
+    volumes: ["appdata:/data"]
+    expose: ["8000"]   # not published to the host: browsers must go through the gateway
+    depends_on: [ollama]
+
+  gateway:
+    build: ./gateway-dotnet
+    environment:
+      AiService__BaseUrl: http://ai-service:8000
+      AiService__ApiKey: dev-service-key-change-me-0123456789
+      Jwt__Key: change-this-dev-key-to-at-least-32-characters
+      ASPNETCORE_ENVIRONMENT: Development
+    ports: ["5000:8080"]
+    depends_on: [ai-service]
+
+volumes:
+  ollama:
+  appdata:
